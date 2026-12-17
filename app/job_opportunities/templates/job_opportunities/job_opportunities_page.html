@@ -24,7 +24,7 @@
                     </div>
 
                     {% include "ui/components/TitleWithUnderline.html" with title=page.positions_title %}
-                    <div class="grid gap-8 mt-8" id="BambooHR-ATS"></div>
+                    {% include "./components/BambooEmbedJS.html" %}
                 </div>
                 <div class="hidden lg:block">
                     {% include "./components/AsideBlock.html" %}
@@ -55,6 +55,5 @@
             {% include "./components/AsideBlock.html" %}
         </div>
     </div>
-
-    {% include "./components/BambooHRScript.html" %}
+ 
 {% endblock %}

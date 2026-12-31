@@ -1,4 +1,5 @@
 from django.db import models
+from django.db.models import F
 
 from wagtail.models import Page
 from wagtail.fields import RichTextField, StreamField
@@ -154,7 +155,9 @@ class ProgramOwnerPage(Page):
 class IndividualProgramPage(Page):
     def get_context(self, request):
         context = super().get_context(request)
-        projects = IndividualProjectPage.objects.filter(owner_program=context['page'], locale=context['page'].locale)
+        projects = IndividualProjectPage.objects.filter(
+            owner_program=context['page'], locale=context['page'].locale
+        ).order_by(F('duration_start').desc(nulls_last=True))
         context['projects'] = projects
         return context
 
